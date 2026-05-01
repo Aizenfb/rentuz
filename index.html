@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RentU — Аренда вещей в один клик</title>
+
+  <!-- Tailwind CSS через CDN (не требует установки) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Красивые шрифты Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Наш собственный CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Настройка Tailwind: тёплая палитра -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F1',
+            sand: '#F0E8DC',
+            ink: '#1B1A17',
+            clay: '#C8553D',
+            terracotta: '#E07A5F',
+            forest: '#2F4F3E',
+            mustard: '#D4A24C',
+          },
+          fontFamily: {
+            display: ['Fraunces', 'serif'],
+            body: ['Manrope', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body class="bg-cream text-ink font-body antialiased">
+
+  <!-- ============ ШАПКА ============ -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-cream/80 border-b border-ink/10">
+    <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" onclick="showPage('home'); return false;" class="flex items-center gap-2">
+        <span class="w-9 h-9 rounded-full bg-clay flex items-center justify-center text-cream font-display font-bold text-lg">R</span>
+        <span class="font-display text-2xl font-bold tracking-tight">RentU<span class="text-clay">.</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#" onclick="showPage('home'); return false;" class="hover:text-clay transition">Главная</a>
+        <a href="#" onclick="showPage('catalog'); return false;" class="hover:text-clay transition">Каталог</a>
+        <a href="#" onclick="showPage('add'); return false;" class="hover:text-clay transition">Сдать вещь</a>
+        <a href="#how" class="hover:text-clay transition">Как это работает</a>
+      </div>
+
+      <button
+        onclick="showPage('add')"
+        class="hidden md:inline-flex items-center gap-2 bg-ink text-cream px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-clay transition-all hover:scale-105"
+      >
+        + Добавить товар
+      </button>
+
+      <!-- Мобильное меню -->
+      <button onclick="toggleMobileMenu()" class="md:hidden text-2xl">☰</button>
+    </nav>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-cream border-t border-ink/10 px-6 py-4 space-y-3 text-sm">
+      <a href="#" onclick="showPage('home'); toggleMobileMenu(); return false;" class="block">Главная</a>
+      <a href="#" onclick="showPage('catalog'); toggleMobileMenu(); return false;" class="block">Каталог</a>
+      <a href="#" onclick="showPage('add'); toggleMobileMenu(); return false;" class="block">Сдать вещь</a>
+    </div>
+  </header>
+
+  <!-- ============ ГЛАВНАЯ СТРАНИЦА ============ -->
+  <main id="page-home" class="page">
+
+    <!-- HERO -->
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 -z-10">
+        <div class="absolute top-20 -right-20 w-96 h-96 bg-terracotta/20 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-20 -left-20 w-96 h-96 bg-mustard/20 rounded-full blur-3xl"></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-6 pt-16 pb-24 md:pt-24 md:pb-32 grid md:grid-cols-2 gap-12 items-center">
+        <div class="space-y-8 animate-fade-up">
+          <div class="inline-flex items-center gap-2 bg-sand px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider">
+            <span class="w-2 h-2 bg-clay rounded-full animate-pulse"></span>
+            Уже 1200+ вещей в Ташкенте
+          </div>
+
+          <h1 class="font-display text-5xl md:text-7xl font-bold leading-[0.95] tracking-tight">
+            Арендуй вещи <br/>
+            <span class="italic text-clay">в один клик</span>
+          </h1>
+
+          <p class="text-lg md:text-xl text-ink/70 max-w-md leading-relaxed">
+            Камеры, инструменты, спортивный инвентарь, одежда — всё, что нужно, без лишних трат. Бери у соседей, экономь и помогай планете.
+          </p>
+
+          <div class="flex flex-wrap gap-4">
+            <button
+              onclick="showPage('catalog')"
+              class="group bg-ink text-cream px-8 py-4 rounded-full font-semibold hover:bg-clay transition-all hover:scale-105 hover:shadow-2xl flex items-center gap-2"
+            >
+              Смотреть товары
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </button>
+            <button
+              onclick="showPage('add')"
+              class="border-2 border-ink text-ink px-8 py-4 rounded-full font-semibold hover:bg-ink hover:text-cream transition-all"
+            >
+              Сдать вещь
+            </button>
+          </div>
+
+          <div class="flex items-center gap-6 pt-4">
+            <div class="flex -space-x-3">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" class="w-10 h-10 rounded-full border-2 border-cream object-cover" alt="" />
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop" class="w-10 h-10 rounded-full border-2 border-cream object-cover" alt="" />
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" class="w-10 h-10 rounded-full border-2 border-cream object-cover" alt="" />
+              <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&h=80&fit=crop" class="w-10 h-10 rounded-full border-2 border-cream object-cover" alt="" />
+            </div>
+            <div class="text-sm">
+              <div class="font-bold">★★★★★ 4.9</div>
+              <div class="text-ink/60">10 000+ довольных клиентов</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Коллаж изображений -->
+        <div class="relative h-[500px] hidden md:block">
+          <div class="absolute top-0 right-0 w-64 h-80 rounded-3xl overflow-hidden shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500">
+            <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=600&h=800&fit=crop" alt="Камера" class="w-full h-full object-cover" />
+          </div>
+          <div class="absolute top-32 left-0 w-56 h-72 rounded-3xl overflow-hidden shadow-2xl -rotate-6 hover:rotate-0 transition-transform duration-500">
+            <img src="https://images.unsplash.com/photo-1581244277943-fe4a9c777189?w=600&h=800&fit=crop" alt="Инструменты" class="w-full h-full object-cover" />
+          </div>
+          <div class="absolute bottom-0 right-12 w-60 h-60 rounded-3xl overflow-hidden shadow-2xl rotate-6 hover:rotate-0 transition-transform duration-500">
+            <img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=600&h=600&fit=crop" alt="Велосипед" class="w-full h-full object-cover" />
+          </div>
+
+          <!-- Карточка с ценой -->
+          <div class="absolute bottom-20 left-4 bg-cream p-4 rounded-2xl shadow-xl border border-ink/10 max-w-[200px]">
+            <div class="text-xs text-ink/60 mb-1">Средняя экономия</div>
+            <div class="font-display text-3xl font-bold text-forest">−87%</div>
+            <div class="text-xs text-ink/60">vs покупка новой</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- КАТЕГОРИИ -->
+    <section class="bg-sand py-20">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex items-end justify-between mb-12 flex-wrap gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-clay font-semibold mb-2">Популярные категории</p>
+            <h2 class="font-display text-4xl md:text-5xl font-bold">Что арендуют чаще всего</h2>
+          </div>
+          <a href="#" onclick="showPage('catalog'); return false;" class="text-sm font-semibold underline underline-offset-4 hover:text-clay">Смотреть все →</a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div onclick="filterCategory('Электроника')" class="group cursor-pointer relative h-48 rounded-2xl overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?w=600&h=600&fit=crop" alt="" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 text-cream">
+              <div class="font-display text-2xl font-bold">Электроника</div>
+              <div class="text-xs opacity-80">240+ товаров</div>
+            </div>
+          </div>
+          <div onclick="filterCategory('Инструменты')" class="group cursor-pointer relative h-48 rounded-2xl overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600&h=600&fit=crop" alt="" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 text-cream">
+              <div class="font-display text-2xl font-bold">Инструменты</div>
+              <div class="text-xs opacity-80">180+ товаров</div>
+            </div>
+          </div>
+          <div onclick="filterCategory('Спорт')" class="group cursor-pointer relative h-48 rounded-2xl overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=600&fit=crop" alt="" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 text-cream">
+              <div class="font-display text-2xl font-bold">Спорт</div>
+              <div class="text-xs opacity-80">320+ товаров</div>
+            </div>
+          </div>
+          <div onclick="filterCategory('Одежда')" class="group cursor-pointer relative h-48 rounded-2xl overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&h=600&fit=crop" alt="" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 text-cream">
+              <div class="font-display text-2xl font-bold">Одежда</div>
+              <div class="text-xs opacity-80">95+ товаров</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПОПУЛЯРНЫЕ ТОВАРЫ -->
+    <section class="py-20">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex items-end justify-between mb-12 flex-wrap gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-clay font-semibold mb-2">Хиты недели</p>
+            <h2 class="font-display text-4xl md:text-5xl font-bold">Топ предложений</h2>
+          </div>
+          <a href="#" onclick="showPage('catalog'); return false;" class="text-sm font-semibold underline underline-offset-4 hover:text-clay">Весь каталог →</a>
+        </div>
+
+        <div id="featuredItems" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- КАК ЭТО РАБОТАЕТ -->
+    <section id="how" class="bg-ink text-cream py-24">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <p class="text-xs uppercase tracking-widest text-mustard font-semibold mb-2">Просто как никогда</p>
+          <h2 class="font-display text-4xl md:text-5xl font-bold">Как это работает</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-cream/5 backdrop-blur p-8 rounded-3xl border border-cream/10 hover:border-clay transition">
+            <div class="font-display text-6xl font-bold text-clay mb-4">01</div>
+            <h3 class="font-display text-2xl font-bold mb-3">Найди вещь</h3>
+            <p class="text-cream/70 leading-relaxed">Просматривай каталог, выбирай нужное и сравнивай предложения от соседей.</p>
+          </div>
+          <div class="bg-cream/5 backdrop-blur p-8 rounded-3xl border border-cream/10 hover:border-clay transition">
+            <div class="font-display text-6xl font-bold text-clay mb-4">02</div>
+            <h3 class="font-display text-2xl font-bold mb-3">Забронируй</h3>
+            <p class="text-cream/70 leading-relaxed">Выбери даты аренды и подтверди бронь в один клик. Без бумаг и звонков.</p>
+          </div>
+          <div class="bg-cream/5 backdrop-blur p-8 rounded-3xl border border-cream/10 hover:border-clay transition">
+            <div class="font-display text-6xl font-bold text-clay mb-4">03</div>
+            <h3 class="font-display text-2xl font-bold mb-3">Пользуйся</h3>
+            <p class="text-cream/70 leading-relaxed">Забери вещь и наслаждайся. После — верни владельцу. Всё просто.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24 bg-cream">
+      <div class="max-w-5xl mx-auto px-6 text-center">
+        <h2 class="font-display text-4xl md:text-6xl font-bold leading-tight mb-6">
+          Есть вещь, которая <span class="italic text-clay">пылится</span>?<br/>
+          Пусть она работает.
+        </h2>
+        <p class="text-lg text-ink/70 mb-10 max-w-2xl mx-auto">
+          Размести её в RentU и зарабатывай на том, чем редко пользуешься. Без рисков, без обязательств.
+        </p>
+        <button
+          onclick="showPage('add')"
+          class="bg-clay text-cream px-10 py-5 rounded-full font-semibold text-lg hover:bg-ink transition-all hover:scale-105 shadow-xl"
+        >
+          Сдать свою вещь →
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ КАТАЛОГ ============ -->
+  <main id="page-catalog" class="page hidden">
+    <section class="max-w-7xl mx-auto px-6 py-12">
+      <div class="mb-10">
+        <p class="text-xs uppercase tracking-widest text-clay font-semibold mb-2">Каталог</p>
+        <h1 class="font-display text-5xl md:text-6xl font-bold">Все товары</h1>
+      </div>
+
+      <!-- Фильтры -->
+      <div class="flex flex-wrap gap-3 mb-10">
+        <button onclick="filterCategory('Все')" class="filter-btn active px-5 py-2 rounded-full border-2 border-ink text-sm font-semibold transition" data-cat="Все">Все</button>
+        <button onclick="filterCategory('Электроника')" class="filter-btn px-5 py-2 rounded-full border-2 border-ink/20 text-sm font-semibold transition" data-cat="Электроника">Электроника</button>
+        <button onclick="filterCategory('Инструменты')" class="filter-btn px-5 py-2 rounded-full border-2 border-ink/20 text-sm font-semibold transition" data-cat="Инструменты">Инструменты</button>
+        <button onclick="filterCategory('Спорт')" class="filter-btn px-5 py-2 rounded-full border-2 border-ink/20 text-sm font-semibold transition" data-cat="Спорт">Спорт</button>
+        <button onclick="filterCategory('Одежда')" class="filter-btn px-5 py-2 rounded-full border-2 border-ink/20 text-sm font-semibold transition" data-cat="Одежда">Одежда</button>
+        <button onclick="filterCategory('Прочее')" class="filter-btn px-5 py-2 rounded-full border-2 border-ink/20 text-sm font-semibold transition" data-cat="Прочее">Прочее</button>
+      </div>
+
+      <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+      <div id="emptyCatalog" class="hidden text-center py-20">
+        <div class="text-6xl mb-4">🔍</div>
+        <p class="text-xl text-ink/60">Пока ничего не найдено в этой категории</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ СТРАНИЦА ТОВАРА ============ -->
+  <main id="page-item" class="page hidden">
+    <section class="max-w-7xl mx-auto px-6 py-12">
+      <button onclick="showPage('catalog')" class="mb-8 text-sm font-semibold flex items-center gap-2 hover:text-clay transition">
+        ← Вернуться в каталог
+      </button>
+
+      <div id="itemDetails"></div>
+    </section>
+  </main>
+
+  <!-- ============ ДОБАВИТЬ ТОВАР ============ -->
+  <main id="page-add" class="page hidden">
+    <section class="max-w-3xl mx-auto px-6 py-12">
+      <div class="mb-10 text-center">
+        <p class="text-xs uppercase tracking-widest text-clay font-semibold mb-2">Стать арендодателем</p>
+        <h1 class="font-display text-5xl md:text-6xl font-bold mb-4">Сдать вещь</h1>
+        <p class="text-ink/70 text-lg">Заполни простую форму — и твоя вещь появится в каталоге</p>
+      </div>
+
+      <form id="addItemForm" class="bg-white rounded-3xl shadow-xl p-8 md:p-12 space-y-6 border border-ink/5">
+        <div>
+          <label class="block text-sm font-semibold mb-2">Название товара</label>
+          <input
+            type="text"
+            id="itemTitle"
+            required
+            placeholder="Например: Зеркальная камера Canon EOS"
+            class="w-full px-5 py-4 rounded-2xl border-2 border-ink/10 focus:border-clay focus:outline-none transition bg-cream/50"
+          />
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">Категория</label>
+          <select
+            id="itemCategory"
+            required
+            class="w-full px-5 py-4 rounded-2xl border-2 border-ink/10 focus:border-clay focus:outline-none transition bg-cream/50"
+          >
+            <option value="Электроника">Электроника</option>
+            <option value="Инструменты">Инструменты</option>
+            <option value="Спорт">Спорт</option>
+            <option value="Одежда">Одежда</option>
+            <option value="Прочее">Прочее</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">Описание</label>
+          <textarea
+            id="itemDescription"
+            required
+            rows="4"
+            placeholder="Расскажи о состоянии, особенностях, что входит в комплект..."
+            class="w-full px-5 py-4 rounded-2xl border-2 border-ink/10 focus:border-clay focus:outline-none transition bg-cream/50 resize-none"
+          ></textarea>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-semibold mb-2">Цена за день (сум)</label>
+            <input
+              type="number"
+              id="itemPrice"
+              required
+              min="1"
+              placeholder="50000"
+              class="w-full px-5 py-4 rounded-2xl border-2 border-ink/10 focus:border-clay focus:outline-none transition bg-cream/50"
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-2">Локация</label>
+            <input
+              type="text"
+              id="itemLocation"
+              required
+              placeholder="Ташкент, Юнусабад"
+              class="w-full px-5 py-4 rounded-2xl border-2 border-ink/10 focus:border-clay focus:outline-none transition bg-cream/50"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">Картинка (URL)</label>
+          <input
+            type="url"
+            id="itemImage"
+            required
+            placeholder="https://images.unsplash.com/..."
+            class="w-full px-5 py-4 rounded-2xl border-2 border-ink/10 focus:border-clay focus:outline-none transition bg-cream/50"
+          />
+          <p class="text-xs text-ink/50 mt-2">💡 Совет: найди картинку на unsplash.com и скопируй её ссылку</p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-ink text-cream py-5 rounded-2xl font-semibold text-lg hover:bg-clay transition-all hover:scale-[1.02]"
+        >
+          Опубликовать товар →
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ============ МОДАЛКА БРОНИРОВАНИЯ ============ -->
+  <div id="bookingModal" class="hidden fixed inset-0 z-[100] bg-ink/60 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-cream rounded-3xl max-w-md w-full p-8 relative animate-fade-up">
+      <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-2xl hover:text-clay transition">×</button>
+      <div id="bookingContent"></div>
+    </div>
+  </div>
+
+  <!-- ============ TOAST УВЕДОМЛЕНИЕ ============ -->
+  <div id="toast" class="hidden fixed bottom-8 right-8 z-[200] bg-forest text-cream px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 animate-fade-up">
+    <span class="text-2xl">✓</span>
+    <span id="toastText" class="font-semibold">Заявка отправлена!</span>
+  </div>
+
+  <!-- ============ ПОДВАЛ ============ -->
+  <footer class="bg-ink text-cream py-16 mt-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-12 mb-12">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="w-9 h-9 rounded-full bg-clay flex items-center justify-center text-cream font-display font-bold text-lg">R</span>
+            <span class="font-display text-2xl font-bold">RentU<span class="text-clay">.</span></span>
+          </div>
+          <p class="text-cream/60 max-w-md leading-relaxed">
+            Платформа аренды вещей в Узбекистане. Бери у соседей, экономь, помогай экологии.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-display text-lg font-bold mb-4">Платформа</h4>
+          <ul class="space-y-2 text-cream/60 text-sm">
+            <li><a href="#" class="hover:text-clay transition">Каталог</a></li>
+            <li><a href="#" class="hover:text-clay transition">Сдать вещь</a></li>
+            <li><a href="#" class="hover:text-clay transition">Как работает</a></li>
+            <li><a href="#" class="hover:text-clay transition">Безопасность</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display text-lg font-bold mb-4">Контакты</h4>
+          <ul class="space-y-2 text-cream/60 text-sm">
+            <li>hello@rent.uz</li>
+            <li>+998 (71) 200-00-00</li>
+            <li>Ташкент, Узбекистан</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-cream/10 pt-8 text-sm text-cream/40 flex flex-wrap justify-between gap-4">
+        <p>© 2026 RentU. Все права защищены.</p>
+        <p>Сделано с ❤️ в Ташкенте</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Подключение JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
